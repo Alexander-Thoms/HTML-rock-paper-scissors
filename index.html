@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title> Rock Paper scissors</title>
+  </head>
+  <script src="https://kit.fontawesome.com/c142b2dfab.js" crossorigin="anonymous"></script>
+
+  <style>
+    body{
+
+      background-image: url("background.jpg");
+      background-size: auto;
+      background-repeat: no-repeat;
+      background-position: center;
+
+    }
+    .inputs{
+      color: white;
+    }
+    .scores{
+      color: white;
+    }
+    i{
+      color: white;
+    }
+    .therock{
+      background-image: url("therock.png");
+    }
+    p{
+      color: white;
+    }
+    form{
+      color: white;
+    }
+
+
+
+
+  </style>
+  <body onload="">
+    <i class="fa-solid fa-hand" id="user"></i>
+    <p id="userscore" class="scores">Score: 0</p>
+
+    <i class="fa-solid fa-hand" id="robot"></i>
+    <p id="robotscore" class="scores">Score: 0</p>
+    <form>
+    <input type="radio" name="userschoice" value="Rock" class="inputs" id="userrock"> Rock
+    <input type="radio" name="userschoice" value="Paper" class="inputs" id="userpaper"> Paper
+    <input type="radio" name="userschoice" value="Scissors" class="inputs" id="userscissors"> Scissors
+    <button type="button" id="submit" onclick="play()">submit</button>
+    </form>
+  </body>
+
+  <script type="text/javascript">
+    let robothand = document.getElementById("robot");
+    let userhand = document.getElementById("user");
+    let userrock = document.getElementById("userrock");
+    let userpaper = document.getElementById("userpaper");
+    let userscissors = document.getElementById("userscissors");
+    let robotscorehtml = document.getElementById("robotscore");
+    let userscorehtml = document.getElementById("userscore");
+    let therockimg = '<img src="therock.png" id="therock" width="14px" height="16px">'
+
+
+    let paper = "fa-solid fa-hand";
+    let rock = "fa-solid fa-hand-back-fist";
+    let scissors = "fa-solid fa-hand-peace";
+    let therock = "therock";
+
+    let userscore = 0;
+    let robotscore = 0;
+
+
+
+      function checkwins(){
+          if(userhand.className == scissors && robothand.className == paper){
+            userscore++;
+            userscorehtml.innerHTML = 'Score: ' + userscore;
+          }
+
+          if(userhand.className == rock && robothand.className == scissors){
+            userscore++;
+            userscorehtml.innerHTML = 'Score: ' + userscore;
+          }
+          if(userhand.className == paper && robothand.className == rock){
+            userscore++;
+            userscorehtml.innerHTML = 'Score: ' + userscore;
+          }
+
+
+          if(robothand.innerHTML == therockimg ){
+            robotscore++;
+            robotscorehtml.innerHTML = 'Score: ' + robotscore;
+          }
+          if(userhand.className == paper && robothand.className == scissors){
+            robotscore++;
+            robotscorehtml.innerHTML = 'Score: ' + robotscore;
+          }
+          if(userhand.className == rock && robothand.className == paper){
+            robotscore++;
+            robotscorehtml.innerHTML = 'Score: ' + robotscore;
+          }
+          if(userhand.className == scissors && robothand.className == rock){
+            robotscore++;
+            robotscorehtml.innerHTML = 'Score: ' + robotscore;
+          }
+          console.log("user score: " + userscore);
+          console.log("robot score: " + robotscore);
+
+
+        }
+
+        function checkuserhands(){
+          if(userrock.checked){
+            userhand.className = rock;
+          }
+          if(userpaper.checked){
+            userhand.className = paper;
+          }
+          if(userscissors.checked){
+            userhand.className = scissors;
+          }
+        }
+
+
+
+
+    function play(){
+      let randomhand = Math.floor(Math.random() * 4); // 0 to 3
+      for(let index = 0; index < 4; index++){
+        console.log(index);
+        if(randomhand == 0){
+          robothand.className = scissors;
+
+          if(robothand.innerHTML == therockimg){
+            robothand.innerHTML = "";
+          }
+        }
+        if(randomhand == 1 ){
+          robothand.className = paper;
+          if(robothand.innerHTML == therockimg){
+            robothand.innerHTML = "";
+          }
+
+
+        }
+        if(randomhand == 2 ){
+          robothand.className = rock;
+
+          if(robothand.innerHTML == therockimg){
+            robothand.innerHTML = "";
+          }
+
+        }
+        if(randomhand == 3){
+          robothand.className  = "";
+          robothand.innerHTML = '<img src="therock.png" id="therock" width="14px" height="16px">'
+
+        }
+
+      }
+      checkuserhands();
+      checkwins();
+
+}
+
+  </script>
+
+
+
+</html>
